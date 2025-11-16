@@ -1,12 +1,9 @@
 ﻿using AutoMapper;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 using Tech.Conteudo.Application.Interfaces;
 using Tech.Conteudo.Application.ViewModel;
-using Tech.Conteudo.Data.Repositories;
 using Tech.Conteudo.Domain.Entities;
 using Tech.Conteudo.Domain.Interface;
 using Tech.Core.DomainObjects;

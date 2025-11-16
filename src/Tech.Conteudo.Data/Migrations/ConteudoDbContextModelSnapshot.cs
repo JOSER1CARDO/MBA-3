@@ -74,12 +74,17 @@ namespace Tech.Conteudo.Data.Migrations
             modelBuilder.Entity("Tech.Conteudo.Domain.Entities.Aula", b =>
                 {
                     b.HasOne("Tech.Conteudo.Domain.Entities.Curso", "Curso")
-                        .WithMany()
+                        .WithMany("Aulas")
                         .HasForeignKey("CursoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Curso");
+                });
+
+            modelBuilder.Entity("Tech.Conteudo.Domain.Entities.Curso", b =>
+                {
+                    b.Navigation("Aulas");
                 });
 #pragma warning restore 612, 618
         }

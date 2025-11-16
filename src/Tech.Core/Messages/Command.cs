@@ -1,10 +1,11 @@
 ﻿using MediatR;
-using System.ComponentModel.DataAnnotations;
+using FluentValidation.Results;
 
 namespace Tech.Core.Messages
 {
     public abstract class Command : Message, IRequest<bool>
     {
+        public Guid RaizAgregacao { get; internal set; }
         public DateTime Timestamp { get; private set; }
         public ValidationResult ValidationResult { get; set; }
 
@@ -13,9 +14,16 @@ namespace Tech.Core.Messages
             Timestamp = DateTime.Now;
         }
 
-        public virtual bool EhValido()
+        public void DefinirRaizAgregacao(Guid raizAgregacao)
         {
-            throw new NotImplementedException();
+            RaizAgregacao = raizAgregacao;
         }
+
+        public void DefinirValidacao(ValidationResult validacao)
+        {
+            ValidationResult = validacao;
+        }
+        public ICollection<string> Erros => ValidationResult?.Errors?.Select(e => e.ErrorMessage).ToList() ?? new List<string>();
+        public virtual bool EhValido() => ValidationResult == null || ValidationResult.IsValid;
     }
 }

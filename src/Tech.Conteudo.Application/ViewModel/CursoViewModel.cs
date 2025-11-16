@@ -18,9 +18,6 @@ namespace Tech.Conteudo.Application.ViewModel
         [Required(ErrorMessage = "O campo {0} é obrigatório")]
         public string? Descricao { get; set; }
 
-        [Ignore]
-        public DateTime DataCriacao { get; set; }
-
         [Required(ErrorMessage = "O campo {0} é obrigatório")]
         public bool ativo { get; set; }
 

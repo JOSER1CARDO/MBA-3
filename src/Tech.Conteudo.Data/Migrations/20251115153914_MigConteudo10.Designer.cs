@@ -11,8 +11,8 @@ using Tech.Conteudo.Data.Context;
 namespace Tech.Conteudo.Data.Migrations
 {
     [DbContext(typeof(ConteudoDbContext))]
-    [Migration("20251015194221_migrationAula")]
-    partial class migrationAula
+    [Migration("20251115153914_MigConteudo10")]
+    partial class MigConteudo10
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -77,12 +77,17 @@ namespace Tech.Conteudo.Data.Migrations
             modelBuilder.Entity("Tech.Conteudo.Domain.Entities.Aula", b =>
                 {
                     b.HasOne("Tech.Conteudo.Domain.Entities.Curso", "Curso")
-                        .WithMany()
+                        .WithMany("Aulas")
                         .HasForeignKey("CursoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Curso");
+                });
+
+            modelBuilder.Entity("Tech.Conteudo.Domain.Entities.Curso", b =>
+                {
+                    b.Navigation("Aulas");
                 });
 #pragma warning restore 612, 618
         }

@@ -118,9 +118,3 @@ A documentação da API está disponível através do Swagger. Após iniciar a A
  ## **9. Testes**
 
   - ** Ate o momento nao tem seed de dados para testes mais Complexos
-
-## **10. Avaliação**
-
-- Este projeto é parte de um curso acadêmico e não aceita contribuições externas. 
-- Para feedbacks ou dúvidas utilize o recurso de Issues
-- O arquivo `FEEDBACK.md` é um resumo das avaliações do instrutor e deverá ser modificado apenas por ele.

@@ -2,6 +2,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
+using Tech.Api.Authetications;
 using Tech.Api.Enumerators;
 using Tech.Conteudo.Application.Interfaces;
 using Tech.Conteudo.Application.Services;
@@ -17,8 +18,9 @@ namespace Tech.Api.Controllers.Conteudo
     [ApiController]
     public class AulaController(IAulaAppService aulaAppService,
             IMapper mapper,
+            IAppIdentityUser appIdentityUser,
             INotificationHandler<DomainNotification> notifications,
-            IMediatorHandler mediatorHandler) : MainController(notifications, mediatorHandler)
+            IMediatorHandler mediatorHandler) : MainController(appIdentityUser, notifications, mediatorHandler)
     {
 
         private readonly IAulaAppService _aulaAppService = aulaAppService;

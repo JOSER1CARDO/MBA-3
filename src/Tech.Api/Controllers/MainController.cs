@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using System.Net;
+using Tech.Api.Authetications;
 using Tech.Api.Enumerators;
 using Tech.Core.Communication.Mediator;
 using Tech.Core.DomainObjects;
@@ -9,16 +10,20 @@ using Tech.Core.Messages.CommonMessages.Notifications;
 
 namespace Tech.Api.Controllers
 {
-    public class MainController(INotificationHandler <DomainNotification> notifications,
-                                                IMediatorHandler mediatorHandler) : ControllerBase
+    public class MainController(IAppIdentityUser appIdentityUser,
+                                INotificationHandler <DomainNotification> notifications,
+                                IMediatorHandler mediatorHandler) : ControllerBase
     {
 
-
+        private readonly IAppIdentityUser _appIdentityUser = appIdentityUser;
         protected readonly DomainNotificationHandler _notifications = (DomainNotificationHandler)notifications;
         protected readonly IMediatorHandler _mediatorHandler = mediatorHandler;
         protected bool OperacaoValida() => !_notifications.TemNotificacao();
 
-
+        public Guid UserId => _appIdentityUser.ObterUsuarioId();
+        public bool EstahAutenticado => _appIdentityUser.EstaAutenticado();
+        public string Email => _appIdentityUser.ObterEmail();
+        public bool EhAdministrador => _appIdentityUser.Administrador();
 
 
 

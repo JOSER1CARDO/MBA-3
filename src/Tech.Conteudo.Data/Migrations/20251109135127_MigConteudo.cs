@@ -6,11 +6,27 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Tech.Conteudo.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class migrationAula : Migration
+    public partial class MigConteudo : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.CreateTable(
+                name: "Cursos",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                    Titulo = table.Column<string>(type: "TEXT", nullable: true),
+                    Descricao = table.Column<string>(type: "TEXT", nullable: true),
+                    Ativo = table.Column<bool>(type: "INTEGER", nullable: false),
+                    DataCriacao = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    Preco = table.Column<decimal>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Cursos", x => x.Id);
+                });
+
             migrationBuilder.CreateTable(
                 name: "Aulas",
                 columns: table => new
@@ -44,6 +60,9 @@ namespace Tech.Conteudo.Data.Migrations
         {
             migrationBuilder.DropTable(
                 name: "Aulas");
+
+            migrationBuilder.DropTable(
+                name: "Cursos");
         }
     }
 }

@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
+	</ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tech.Aluno.Data\Tech.Aluno.Data.csproj" />
+    <ProjectReference Include="..\Tech.Aluno.Domain\Tech.Aluno.Domain.csproj" />
+    <ProjectReference Include="..\Tech.Auth.Domain\Tech.Auth.Domain.csproj" />
+    <ProjectReference Include="..\Tech.Conteudo.Domain\Tech.Conteudo.Domain.csproj" />
+    <ProjectReference Include="..\Tech.Core\Tech.Core.csproj" />
+  </ItemGroup>
+
+</Project>

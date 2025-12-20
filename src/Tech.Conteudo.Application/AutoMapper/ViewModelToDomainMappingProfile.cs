@@ -8,13 +8,31 @@ namespace Tech.Conteudo.Application.AutoMapper
     {
         public ViewModelToDomainMappingProfile()
         {
-            CreateMap<CursoViewModel, Curso>();
-            CreateMap<AtualizaCursoViewModel, CursoViewModel>();
-            CreateMap<AtualizaCursoViewModel, Curso>();
+            CreateMap<CursoViewModel, Curso>()
+    .ForMember(dest => dest.DataCriacao, opt => opt.Ignore())
+    .ForMember(dest => dest.Aulas, opt => opt.Ignore())
+    .ForMember(dest => dest.Id, opt => opt.Ignore())
+    .ForMember(dest => dest.Notificacoes, opt => opt.Ignore());
 
-            CreateMap<AulaViewModel, Aula>();
+            CreateMap<AtualizaCursoViewModel, CursoViewModel>();
+
+            CreateMap<AtualizaCursoViewModel, Curso>()
+                .ForMember(dest => dest.DataCriacao, opt => opt.Ignore())
+                .ForMember(dest => dest.Aulas, opt => opt.Ignore())
+                .ForMember(dest => dest.Notificacoes, opt => opt.Ignore());
+
+            // Aula
+            CreateMap<AulaViewModel, Aula>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.Curso, opt => opt.Ignore())
+                .ForMember(dest => dest.Notificacoes, opt => opt.Ignore());
+
             CreateMap<AtualizaAulaViewModel, AulaViewModel>();
-            CreateMap<AtualizaAulaViewModel, Aula>();
+
+            CreateMap<AtualizaAulaViewModel, Aula>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.Curso, opt => opt.Ignore())
+                .ForMember(dest => dest.Notificacoes, opt => opt.Ignore());
         }
     }
 }

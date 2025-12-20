@@ -9,6 +9,7 @@
   <ItemGroup>
     <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.20" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.20" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.20" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.20">
       <PrivateAssets>all</PrivateAssets>
@@ -25,10 +26,16 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Tech.Aluno.Application\Tech.Aluno.Application.csproj" />
+    <ProjectReference Include="..\Tech.Aluno.Data\Tech.Aluno.Data.csproj" />
+    <ProjectReference Include="..\Tech.Auth.Application\Tech.Auth.Application.csproj" />
+    <ProjectReference Include="..\Tech.Auth.Data\Tech.Auth.Data.csproj" />
     <ProjectReference Include="..\Tech.Conteudo.Application\Tech.Conteudo.Application.csproj" />
     <ProjectReference Include="..\Tech.Conteudo.Data\Tech.Conteudo.Data.csproj" />
     <ProjectReference Include="..\Tech.Core\Tech.Core.csproj" />
     <ProjectReference Include="..\Tech.EventSourcing\Tech.EventSourcing.csproj" />
+    <ProjectReference Include="..\Tech.Faturamento.Application\Tech.Faturamento.Application.csproj" />
+    <ProjectReference Include="..\Tech.Faturamento.Data\Tech.Faturamento.Data.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,25 +1,27 @@
 ﻿using AutoMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
+using Tech.Api.Authetications;
 using Tech.Api.Enumerators;
 using Tech.Conteudo.Application.Interfaces;
-using Tech.Conteudo.Application.Services;
 using Tech.Conteudo.Application.ViewModel;
-using Tech.Conteudo.Domain.Entities;
 using Tech.Core.Communication.Mediator;
 using Tech.Core.DomainObjects;
 using Tech.Core.Messages.CommonMessages.Notifications;
-using Tech.Core.SharedDTO.Conteudo;
+using Tech.Core.SharedDTO.Aluno.Enum;
 
 namespace Tech.Api.Controllers.Conteudo
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = nameof(TipoUsuario.Administrador))]
     public class CursoController(ICursoAppService cursoAppService,
+        IAppIdentityUser appIdentityUser,
             IMapper mapper,
             INotificationHandler<DomainNotification> notifications,
-            IMediatorHandler mediatorHandler) : MainController(notifications, mediatorHandler)
+            IMediatorHandler mediatorHandler) : MainController(appIdentityUser, notifications, mediatorHandler)
     {
 
 
@@ -74,7 +76,7 @@ namespace Tech.Api.Controllers.Conteudo
             try
             {
                 await _cursoAppService.DesativarCursoAsync(cursoId);
-                return GenerateResponse(null, ResponseTypeEnum.Success, HttpStatusCode.NoContent);
+                return GenerateResponse(new { mensagem = "Curso Desativado" }, ResponseTypeEnum.Success, HttpStatusCode.OK);
             }
             catch (DomainException exDomain)
             {
@@ -92,7 +94,7 @@ namespace Tech.Api.Controllers.Conteudo
             try
             {
                 await _cursoAppService.AtivarCursoAsync(cursoId);
-                return GenerateResponse(cursoId, ResponseTypeEnum.Success, HttpStatusCode.NoContent);
+                return GenerateResponse(new { mensagem = "Curso Ativado" }, ResponseTypeEnum.Success, HttpStatusCode.OK);
             }
             catch (DomainException exDomain)
             {

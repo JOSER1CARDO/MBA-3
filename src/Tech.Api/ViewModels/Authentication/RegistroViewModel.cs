@@ -19,9 +19,7 @@ namespace Tech.Api.ViewModels.Authentication
         [Compare("Password", ErrorMessage = "As senhas não conferem.")]
         public string ConfirmPassword { get; set; }
 
-        [Required(ErrorMessage = "Data de nascimento é obrigatório")]
-        public DateTime DataNascimento { get; set; }
-
         public bool Adm { get; set; }
+
     }
 }

@@ -65,15 +65,15 @@ namespace Tech.Conteudo.Domain.Entities
             Validacoes.ValidarSeVazio(CursoId, "O Id do  curso nao pode estar vazio");
             Validacoes.ValidarSeVazio(descricao, "O campo descricao nao pode estar vazio");
             Validacoes.ValidarTamanho(descricao, 5, 1000, "O campo descricao deve ter entre 10 e 1000 caracteres");
-            Validacoes.ValidarSeMenorQuee(tempoAula, 0, "O tempo de aula deve ser maios que 0");
-            Validacoes.ValidarSeMenorQuee(ordemAula, 0, "O ordemAula deve ser maios que 0");
+            Validacoes.ValidarSeMenorQuee(tempoAula, 1, "O tempo de aula deve ser maios que 0");
+            Validacoes.ValidarSeMenorQuee(ordemAula, 1, "O ordemAula deve ser maios que 0");
             Validacoes.ValidarSeVazio(url, "O campo url nao pode estar vazio");
             Validacoes.ValidarTamanho(url, 10, 2000, "O campo url deve ter entre 10 e 2000 caracteres");
 
         }
         public override string ToString()
         {
-            return $"aula com tempo{TempoDeAula}, na ordem {OrdemAula}, com url{Url}";
+            return $"aula com tempo{TempoDeAula}, na ordem {OrdemAula}, com url{Url}, descricao{Descricao}";
         }
 
 

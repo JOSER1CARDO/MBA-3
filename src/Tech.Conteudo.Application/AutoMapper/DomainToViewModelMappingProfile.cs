@@ -17,7 +17,8 @@ namespace Tech.Conteudo.Application.AutoMapper
                            opt => opt.MapFrom(src => src.Aulas != null ? src.Aulas.Sum(a => (int)a.TempoDeAula) : 0))
                 .ForMember(dest => dest.QuantidadeAulas,
                            opt => opt.MapFrom(src => src.Aulas != null ? src.Aulas.Count : 0))
-                .ReverseMap();
+                .ReverseMap()
+                .ForMember(dest => dest.Aulas, opt => opt.Ignore()); 
 
             CreateMap<Aula, AulaViewModel>();
             CreateMap<Aula, AtualizaAulaViewModel>();

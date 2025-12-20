@@ -32,6 +32,7 @@ namespace Tech.Conteudo.Data.Repositories
 
         public async Task DesativarAsync(Curso curso)
         {
+            curso.Desativar();
             _context.Cursos.Update(curso);
             await Task.CompletedTask;
         }

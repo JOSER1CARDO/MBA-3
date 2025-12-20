@@ -137,6 +137,15 @@ namespace Tech.Core.DomainObjects
             }
         }
 
+        public static void ValidarSeMenorQuee(Decimal valor, Decimal minimo, string mensagem)
+        {
+            if (valor < minimo)
+            {
+                throw new DomainException(mensagem);
+            }
+        }
+
+
         public static void ValidarSeMenorQuee(byte valor, byte minimo, string mensagem)
         {
             if (valor < minimo)
@@ -183,6 +192,12 @@ namespace Tech.Core.DomainObjects
             {
                 throw new DomainException(mensagem);
             }
+        }
+
+        public static void ValidarData(DateTime data, string mensagem)
+        {
+            if (data == default(DateTime))
+                throw new DomainException(mensagem);
         }
     }
 }

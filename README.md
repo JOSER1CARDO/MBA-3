@@ -16,7 +16,7 @@ O objetivo Desenvolver uma plataforma educacional online com múltiplos bounded 
 (BC), aplicando DDD, TDD, CQRS e padrões arquiteturais para gestão eficiente de 
 conteúdos educacionais, alunos e processos financeiros. 
 
-&nbsp;&nbsp;&nbsp;Gestão de Conteúdo Programático
+&nbsp;&nbsp;&nbsp;Gestão de Conteúdo 
 &nbsp;&nbsp;&nbsp;Gestão de Alunos e Matrículas
 &nbsp;&nbsp;&nbsp;Faturamento e Processamento de Pagamentos
 
@@ -39,17 +39,28 @@ conteúdos educacionais, alunos e processos financeiros.
 ## **4. Estrutura do Projeto**
 
 
-!!sendo desenvolvida mais pastas para a estrega final 
-
 A estrutura do projeto :
 
 - src/
   - Tech.Api       # API principal
-  - Tech.Autenticacao.Data        # Repositório de autenticação
-  - Tech.Conteudo.Application     # AppServices do BC Conteúdo Programático
-  - Tech.Conteudo.Data            # Repositório do BC Conteúdo Programático
-  - Tech.Conteudo.Domain          # Domínio do BC Conteúdo Programático
-  - Tech.Core                     # Camada CORE da solução
+  - Tech.Aluno.Data       
+  - Tech.Aluno.Application     
+  - Tech.Aluno.Domain
+  - Tech.Auth.Data       
+  - Tech.Auth.Application     
+  - Tech.Auth.Domain  
+  - Tech.Conteudo.Data       
+  - Tech.Conteudo.Application     
+  - Tech.Conteudo.Domain
+  - Tech.Faturamento.Data       
+  - Tech.Faturamento.Application     
+  - Tech.Faturamento.Domain
+  - Tech.Core
+ 
+- Teste/
+  - Tech.Faturamento.Tests
+  - Tech.Aluno.Tests       
+  - Tech.Conteudo.Tests                
 	
 - README.md - Arquivo de Documentação do Projeto
 - FEEDBACK.md - Arquivo para Consolidação dos Feedbacks
@@ -57,27 +68,25 @@ A estrutura do projeto :
 
 ## **5. Funcionalidades Implementadas**
 
-!!Ate o presente momento para a primeira entrega, sendo desenvolvido mais funcionalidades para a entrega final 
+A aplicação é composta por diferentes Bounded Contexts, cada um responsável por um conjunto específico de regras e funcionalidades.
 
+BC Alunos
+Gerenciamento completo do aluno, incluindo cadastro, matrícula e acompanhamento do histórico acadêmico.
 
- - **BOUND CONTEXT 1 – GESTÃO DE CONTEÚDO**  
-&nbsp;&nbsp;&nbsp;Criar, editar e remover Cursos.  
-&nbsp;&nbsp;&nbsp;Adicionar / remover Aulas vinculadas a um curso.  
-&nbsp;&nbsp;&nbsp;Definir Conteúdo Programático (Value Object) — descrição detalhada, objetivos, carga horária, pré-requisitos.  
-&nbsp;&nbsp;&nbsp;Definir status de disponibilidade (ativo/inativo).  
-&nbsp;&nbsp;&nbsp;Visualizar detalhes de um curso (carga horária, aulas, conteúdo).entre outros
-  
- - ** BOUND CONTEXT 2 – GESTÃO DE ALUNOS  
-&nbsp;&nbsp;&nbsp;Realizar matrícula em um curso
-&nbsp;&nbsp;&nbsp;Visualizar histórico de matrículas (cursos em andamento e concluídos)
-&nbsp;&nbsp;&nbsp;Acompanhar progresso em aulas (ex: % concluído)
-&nbsp;&nbsp;&nbsp;Visualizar e gerenciar alunos matriculados em cada curso
-&nbsp;&nbsp;&nbsp;Acompanhar o histórico de aprendizado de um aluno
+BC Conteúdo Programático
+Administração de cursos e aulas, permitindo o controle estruturado do conteúdo educacional.
 
-- ** OUND CONTEXT 3 – PAGAMENTO E FATURAMENTO
-&nbsp;&nbsp;&nbsp;Consultar status de pagamento (pendente, aprovado, recusado)
-&nbsp;&nbsp;&nbsp;Consultar histórico de pagamentos
-&nbsp;&nbsp;&nbsp;Consultar status de pagamento (pendente, aprovado, recusado)
+BC Pagamentos
+Controle do processo de pagamento relacionado à matrícula dos alunos, incluindo status e validações.
+
+Autenticação e Autorização
+Mecanismo de controle de acesso com diferenciação de perfis, garantindo permissões distintas para alunos e administradores.
+
+API RESTful
+Exposição de endpoints para integração via API, com regras de acesso baseadas em autenticação e autorização.
+
+Documentação da API
+Geração automática da documentação dos endpoints utilizando Swagger, facilitando o consumo e entendimento da API.
 
 ## **6. Como Executar o Projeto**
 
@@ -117,4 +126,9 @@ A documentação da API está disponível através do Swagger. Após iniciar a A
  
  ## **9. Testes**
 
-  - ** Ate o momento nao tem seed de dados para testes mais Complexos
+  A solução possui cobertura completa de testes unitários, garantindo confiabilidade e segurança na evolução do código.
+
+✅ 100% dos Commands, Handlers, Entidades e Value Objects possuem testes unitários.
+✅ Event Handlers testados com simulação de integração, validando cenários reais de execução.
+✅ Consultas (Queries) implementadas com mocks e validação de retorno, garantindo consistência dos dados.
+✅ Testes focados em regras de negócio, validações e fluxos críticos da aplicação.

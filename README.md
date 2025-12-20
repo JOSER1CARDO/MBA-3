@@ -129,6 +129,9 @@ A documentação da API está disponível através do Swagger. Após iniciar a A
   A solução possui cobertura completa de testes unitários, garantindo confiabilidade e segurança na evolução do código.
 
 ✅ 100% dos Commands, Handlers, Entidades e Value Objects possuem testes unitários.
+
 ✅ Event Handlers testados com simulação de integração, validando cenários reais de execução.
+
 ✅ Consultas (Queries) implementadas com mocks e validação de retorno, garantindo consistência dos dados.
+
 ✅ Testes focados em regras de negócio, validações e fluxos críticos da aplicação.

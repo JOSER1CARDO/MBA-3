@@ -2,7 +2,6 @@
 using Tech.Aluno.Application.ViewModel;
 using Tech.Aluno.Domain.Entities;
 using Tech.Core.SharedDTO.Aluno;
-using Tech.Core.SharedDTO.Conteudo;
 
 namespace Tech.Aluno.Application.AutoMapper
 {

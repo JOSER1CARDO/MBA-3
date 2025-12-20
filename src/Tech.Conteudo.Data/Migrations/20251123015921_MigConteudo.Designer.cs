@@ -11,8 +11,8 @@ using Tech.Conteudo.Data.Context;
 namespace Tech.Conteudo.Data.Migrations
 {
     [DbContext(typeof(ConteudoDbContext))]
-    [Migration("20251115153914_MigConteudo10")]
-    partial class MigConteudo10
+    [Migration("20251123015921_MigConteudo")]
+    partial class MigConteudo
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

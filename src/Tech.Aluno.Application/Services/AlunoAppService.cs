@@ -1,16 +1,9 @@
 ﻿using AutoMapper;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Tech.Aluno.Application.Interfaces;
 using Tech.Aluno.Application.ViewModel;
 using Tech.Aluno.Domain.Interface;
 using Tech.Core.DomainObjects;
 using Tech.Core.SharedDTO.Aluno;
-using Tech.Core.SharedDTO.Conteudo;
 
 namespace Tech.Aluno.Application.Services
 {

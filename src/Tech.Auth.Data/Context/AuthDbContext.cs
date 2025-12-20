@@ -9,9 +9,10 @@ using Tech.Core.Messages;
 
 namespace Tech.Auth.Data.Context
 {
-    public class AuthDbContext : IdentityDbContext, IUnitOfWork
+    public class AuthDbContext(DbContextOptions<AuthDbContext> options) : IdentityDbContext<ApplicationUser, ApplicationRole, Guid,
+                            IdentityUserClaim<Guid>, IdentityUserRole<Guid>, IdentityUserLogin<Guid>,
+                            IdentityRoleClaim<Guid>, IdentityUserToken<Guid>>(options), IUnitOfWork
     {
-        public AuthDbContext(DbContextOptions<AuthDbContext> options) : base(options) { }
 
         public DbSet<AuthUser> AuthUser { get; set; } = null!;
 
@@ -19,10 +20,9 @@ namespace Tech.Auth.Data.Context
         {
             modelBuilder.Ignore<Event>();
 
-            // Aplica as configurações da pasta "Mappings" se houver
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AuthDbContext).Assembly);
 
-            base.OnModelCreating(modelBuilder); // ⚠️ Importante: chama o base no fim
+            base.OnModelCreating(modelBuilder);
         }
 
         public async Task<bool> Commit()
@@ -30,5 +30,6 @@ namespace Tech.Auth.Data.Context
             return await base.SaveChangesAsync() > 0;
         }
     }
+
 
 }

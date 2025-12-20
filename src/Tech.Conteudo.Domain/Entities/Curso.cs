@@ -55,6 +55,10 @@ namespace Tech.Conteudo.Domain.Entities
             ValidarCurso(_preco: preco);
             Preco = preco;
         }
+        public void AdicionarAula(string descricao, short cargaHoraria, byte ordemAula, string url)
+        {
+            _aulas.Add(new Aula(Guid.NewGuid(), descricao, cargaHoraria, ordemAula, url));
+        }
 
         public void ValidarCurso(string? _titulo = null, string? _descricao = null, decimal? _preco = null)
         {
@@ -76,7 +80,7 @@ namespace Tech.Conteudo.Domain.Entities
         public override string ToString()
         {
             string cursoAtivo = Ativo ? "Sim" : "Não";
-            return $"Curso {Titulo} com valor de {Preco:N2} (Ativo? {cursoAtivo})";
+            return $"Curso {Titulo} com valor de {Preco:N2} (Ativo? {cursoAtivo}) criado em {DataCriacao}";
         }
 
 

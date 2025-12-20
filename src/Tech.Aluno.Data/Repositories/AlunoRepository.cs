@@ -3,7 +3,6 @@ using Tech.Aluno.Data.Context;
 using Tech.Aluno.Domain.Entities;
 using Tech.Aluno.Domain.Interface;
 using Tech.Core.Data;
-using Tech.Core.Extensions;
 
 namespace Tech.Aluno.Data.Repositories
 {

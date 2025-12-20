@@ -6,19 +6,17 @@ using System.Net;
 using Tech.Api.Authetications;
 using Tech.Api.Enumerators;
 using Tech.Conteudo.Application.Interfaces;
-using Tech.Conteudo.Application.Services;
 using Tech.Conteudo.Application.ViewModel;
-using Tech.Conteudo.Domain.Entities;
 using Tech.Core.Communication.Mediator;
 using Tech.Core.DomainObjects;
 using Tech.Core.Messages.CommonMessages.Notifications;
-using Tech.Core.SharedDTO.Conteudo;
+using Tech.Core.SharedDTO.Aluno.Enum;
 
 namespace Tech.Api.Controllers.Conteudo
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    [Authorize(Roles = nameof(TipoUsuario.Administrador))]
     public class CursoController(ICursoAppService cursoAppService,
         IAppIdentityUser appIdentityUser,
             IMapper mapper,

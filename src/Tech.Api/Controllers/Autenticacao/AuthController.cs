@@ -3,7 +3,6 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -18,6 +17,7 @@ using Tech.Auth.Domain.Entities;
 using Tech.Core.Communication.Mediator;
 using Tech.Core.Communication.Mediator.AlunoCommands;
 using Tech.Core.Messages.CommonMessages.Notifications;
+using Tech.Core.SharedDTO.Aluno.Enum;
 
 namespace Tech.Api.Controllers.Autenticacao
 {
@@ -27,8 +27,8 @@ namespace Tech.Api.Controllers.Autenticacao
     public class AuthController : MainController
     {
         private readonly IAuthUserAppService _authUserAppService;
-        private readonly SignInManager<IdentityUser> _signInManager;
-        private readonly UserManager<IdentityUser> _userManager;
+        private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly UserManager<ApplicationUser> _userManager;
         private readonly IOptions<JwtSettings> _jwtSettings;
         private readonly AuthDbContext _identityContext;
         private readonly IMapper _mapper;
@@ -37,9 +37,9 @@ namespace Tech.Api.Controllers.Autenticacao
         public AuthController(
             ILogger<AuthController> logger,
             IAuthUserAppService authUserAppService,
-            SignInManager<IdentityUser> signInManager,
+            SignInManager<ApplicationUser> signInManager,
             IOptions<JwtSettings> jwtSettings,
-            UserManager<IdentityUser> userManager,
+            UserManager<ApplicationUser> userManager,
             AuthDbContext identityContext,
             IAppIdentityUser appIdentityUser,
             IMapper mapper,
@@ -67,7 +67,7 @@ namespace Tech.Api.Controllers.Autenticacao
             if (!ModelState.IsValid)
                 return GenerateResponse(ModelState);
 
-            var identityUser = new IdentityUser
+            var identityUser = new ApplicationUser
             {
                 UserName = registroViewModel.Email,
                 Email = registroViewModel.Email,
@@ -80,30 +80,21 @@ namespace Tech.Api.Controllers.Autenticacao
             {
                 try
                 {
-                    IdentityRole role = null;
-                    if (registroViewModel.Adm)
-                    {
-                        role = _identityContext.Roles.FirstOrDefault(x => x.Name == "Administrador");
-                    }
-                    else
-                    {
-                        role = _identityContext.Roles.FirstOrDefault(x => x.Name == "Usuario");
-                    }
 
-                    if (role != null)
+                    var roleResult = await _userManager.AddToRoleAsync(identityUser, registroViewModel.Adm? TipoUsuario.Administrador.ToString(): TipoUsuario.Aluno.ToString());
+                    if (!roleResult.Succeeded)
                     {
-                        _identityContext.UserRoles.Add(new IdentityUserRole<string>()
+                        foreach (var erro in roleResult.Errors)
                         {
-                            RoleId = role.Id,
-                            UserId = identityUser.Id
-                        });
-
-                        await _identityContext.SaveChangesAsync();
+                            var teste = "1";
+                        }
                     }
+
+
 
                     #region Aluno
                     var sucesso = true;
-                    var comando = new CadastroAlunoCommand(Guid.Parse(identityUser.Id), registroViewModel.Nome, registroViewModel.Email, true, registroViewModel.Adm, DateTime.Now);
+                    var comando = new CadastroAlunoCommand(identityUser.Id, registroViewModel.Nome, registroViewModel.Email, true, registroViewModel.Adm, DateTime.Now);
                     sucesso = await _mediatorHandler.EnviarComando(comando);
                     
 
@@ -111,7 +102,7 @@ namespace Tech.Api.Controllers.Autenticacao
                     {
                         var loginOutput = new AuthOutPutViewModel
                         {
-                            Id = Guid.Parse(identityUser.Id),
+                            Id = identityUser.Id,
                             Nome = registroViewModel.Nome,
                             Email = registroViewModel.Email,
                             AccessToken = await GenerateJwt(registroViewModel.Email)
@@ -161,7 +152,7 @@ namespace Tech.Api.Controllers.Autenticacao
 
                 var loginOutput = new AuthOutPutViewModel
                 {
-                    Id = Guid.Parse(user.Id),
+                    Id = user.Id,
                     Nome = user.UserName,
                     Email = user.Email,
                     AccessToken = await GenerateJwt(loginViewModel.Email, user)
@@ -180,17 +171,19 @@ namespace Tech.Api.Controllers.Autenticacao
 
 
 
-        private async Task<string> GenerateJwt(string email, IdentityUser user = null)
+        private async Task<string> GenerateJwt(string email, ApplicationUser user = null)
         {
-            if (user == null) { user = await _userManager.FindByEmailAsync(email); }
+            if (user == null)
+                user = await _userManager.FindByEmailAsync(email);
+
             var roles = await _userManager.GetRolesAsync(user);
 
             var claims = new List<Claim>
-        {
-            new (JwtRegisteredClaimNames.Sub, user.Id),
-            new (ClaimTypes.Name, user.UserName),
-            new (ClaimTypes.NameIdentifier, user.Id.ToString())
-        };
+                {
+                    new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
+                    new Claim(ClaimTypes.Name, user.UserName),
+                    new Claim(ClaimTypes.NameIdentifier, user.Id.ToString())
+                };
 
             if (roles.Any(x => x == "Administrador"))
             {
@@ -211,12 +204,12 @@ namespace Tech.Api.Controllers.Autenticacao
                 Issuer = _jwtSettings.Value.Emissor,
                 Audience = _jwtSettings.Value.Audiencia,
                 Expires = DateTime.UtcNow.AddHours(_jwtSettings.Value.ExpiracaoHoras),
-                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
+                SigningCredentials = new SigningCredentials(
+                    new SymmetricSecurityKey(key),
+                    SecurityAlgorithms.HmacSha256Signature)
             });
 
-            var encodedToken = tokenHandler.WriteToken(token);
-
-            return encodedToken;
+            return tokenHandler.WriteToken(token);
         }
 
 

@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using Tech.Aluno.Application.Commands.Matricular;
 using Tech.Aluno.Domain.Entities;
 using Tech.Aluno.Domain.Interface;
 using Tech.Conteudo.Domain.Entities;

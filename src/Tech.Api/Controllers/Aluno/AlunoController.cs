@@ -30,9 +30,6 @@ namespace Tech.Api.Controllers.Aluno
         private readonly IAlunoAppService _alunoAppService = alunoAppService;
         private readonly IAlunoQuery _alunoQuery = alunoQuery;
         private readonly IMapper _mapper = mapper;
-        private readonly IAppIdentityUser _appIdentityUser;
-        private readonly INotificationHandler<DomainNotification> notificationHandler;
-        private readonly IMediator _mediator;
 
 
         [HttpPost("matricular-aluno")]

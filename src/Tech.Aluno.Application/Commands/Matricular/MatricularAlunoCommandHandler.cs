@@ -69,11 +69,19 @@ namespace Tech.Aluno.Application.Commands.Matricular
             aluno = _alunoRepository.ObterPorIdAsync(alunoId).Result;
             if (aluno == null)
             {
-                _mediatorHandler.PublicarNotificacao(new DomainNotification(_raizAgregacao, nameof(Domain.Entities.Aluno), "Aluno não encontrado.")).GetAwaiter().GetResult();
+                _mediatorHandler.PublicarNotificacao(
+                    new DomainNotification(_raizAgregacao, nameof(Aluno), "Aluno não encontrado.")
+                ).GetAwaiter().GetResult();
                 return false;
             }
-            if(aluno.Ativo == false)
-                _mediatorHandler.PublicarNotificacao(new DomainNotification(_raizAgregacao, nameof(Domain.Entities.Aluno), "Aluno inativo nao pode ser matriculado.")).GetAwaiter().GetResult();
+
+            if (!aluno.Ativo)
+            {
+                _mediatorHandler.PublicarNotificacao(
+                    new DomainNotification(_raizAgregacao, nameof(Aluno), "Aluno inativo não pode ser matriculado.")
+                ).GetAwaiter().GetResult();
+                return false; // <- interrompe fluxo
+            }
 
             return true;
         }
@@ -94,12 +102,19 @@ namespace Tech.Aluno.Application.Commands.Matricular
             curso = _cursoRepository.ObterPorIdAsync(cursoId).Result;
             if (curso == null)
             {
-                _mediatorHandler.PublicarNotificacao(new DomainNotification(_raizAgregacao, nameof(Domain.Entities.Aluno), "Curso não encontrado.")).GetAwaiter().GetResult();
+                _mediatorHandler.PublicarNotificacao(
+                    new DomainNotification(_raizAgregacao, nameof(Curso), "Curso não encontrado.")
+                ).GetAwaiter().GetResult();
                 return false;
             }
-            if (curso.Ativo == false)
-                _mediatorHandler.PublicarNotificacao(new DomainNotification(_raizAgregacao, nameof(Domain.Entities.Aluno), "Nao pode matricular Alunos em cursos inativos .")).GetAwaiter().GetResult();
 
+            if (!curso.Ativo)
+            {
+                _mediatorHandler.PublicarNotificacao(
+                    new DomainNotification(_raizAgregacao, nameof(Curso), "Não pode matricular alunos em cursos inativos.")
+                ).GetAwaiter().GetResult();
+                return false; 
+            }
 
             return true;
         }

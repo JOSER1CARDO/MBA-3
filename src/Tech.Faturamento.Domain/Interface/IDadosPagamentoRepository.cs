@@ -1,6 +1,4 @@
-﻿
-
-using Tech.Core.Data;
+﻿using Tech.Core.Data;
 using Tech.Faturamento.Domain.Entities;
 
 namespace Tech.Faturamento.Domain.Interface

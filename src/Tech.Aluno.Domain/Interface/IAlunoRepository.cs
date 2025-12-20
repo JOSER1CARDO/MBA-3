@@ -1,7 +1,6 @@
 ﻿
 using Tech.Aluno.Domain.Entities;
 using Tech.Core.Data;
-using Tech.Core.SharedDTO.Aluno;
 
 namespace Tech.Aluno.Domain.Interface
 {

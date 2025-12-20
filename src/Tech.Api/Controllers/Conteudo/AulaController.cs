@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 using Tech.Api.Authetications;
@@ -10,12 +11,14 @@ using Tech.Conteudo.Application.ViewModel;
 using Tech.Core.Communication.Mediator;
 using Tech.Core.DomainObjects;
 using Tech.Core.Messages.CommonMessages.Notifications;
+using Tech.Core.SharedDTO.Aluno.Enum;
 
 namespace Tech.Api.Controllers.Conteudo
 {
 
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = nameof(TipoUsuario.Administrador))]
     public class AulaController(IAulaAppService aulaAppService,
             IMapper mapper,
             IAppIdentityUser appIdentityUser,

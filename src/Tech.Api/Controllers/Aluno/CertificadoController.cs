@@ -4,17 +4,15 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 using Tech.Aluno.Application.Interfaces;
-using Tech.Aluno.Application.Services;
 using Tech.Api.Authetications;
 using Tech.Api.Enumerators;
-using Tech.Conteudo.Application.ViewModel;
 using Tech.Core.Communication.Mediator;
 using Tech.Core.Messages.CommonMessages.Notifications;
 
 namespace Tech.Api.Controllers.Aluno
 {
 
-    [AllowAnonymous]
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
 

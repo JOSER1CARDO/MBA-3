@@ -11,8 +11,8 @@ using Tech.Auth.Data.Context;
 namespace Tech.Auth.Data.Migrations
 {
     [DbContext(typeof(AuthDbContext))]
-    [Migration("20251115153825_MigAuth10")]
-    partial class MigAuth10
+    [Migration("20251117205846_MigAuth")]
+    partial class MigAuth
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

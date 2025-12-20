@@ -1,15 +1,8 @@
 ﻿using AutoMapper;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Tech.Aluno.Application.Interfaces;
 using Tech.Aluno.Domain.Interface;
 using Tech.Conteudo.Domain.Interface;
-using Tech.Core.DomainObjects;
 using Tech.Core.SharedDTO.Aluno;
-using Tech.Core.SharedDTO.Conteudo;
 
 namespace Tech.Aluno.Application.Queries
 {

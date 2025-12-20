@@ -1,6 +1,4 @@
-﻿
-using System.Runtime.CompilerServices;
-using Tech.Core.DomainObjects;
+﻿using Tech.Core.DomainObjects;
 using Tech.Core.SharedDTO.Aluno.Enum;
 
 namespace Tech.Aluno.Domain.Entities
@@ -13,6 +11,8 @@ namespace Tech.Aluno.Domain.Entities
             AlunoId = alunoId;
             DataMatricula = dataMatricula;
             Status = status;
+
+            ValidarMatricula();
         }
 
         public Guid CursoId { get; private set; }
@@ -31,8 +31,32 @@ namespace Tech.Aluno.Domain.Entities
         public void statusPagamentoRealizado() => Status = StatusMatricula.PagamentoRealizado;
         public void statuConcluido() => Status = StatusMatricula.Concluido;
 
+        public void AlterarCursoId(Guid  cursoId)
+        {
+            ValidarMatricula(_cursoId: cursoId);
+            CursoId = cursoId;
+        }
+        public void AlterarAlunoId(Guid alunoId)
+        {
+            ValidarMatricula(_alunoId: alunoId);
+            AlunoId = alunoId;
+        }
 
+        private void ValidarMatricula(Guid? _cursoId = null,Guid? _alunoId = null,DateTime? _dataMatricula = null)
+        {
+            var cursoId = _cursoId ?? CursoId;
+            var alunoId = _alunoId ?? AlunoId;
+            var data = _dataMatricula ?? DataMatricula;
 
+            Validacoes.ValidarSeVazio(cursoId, "O ID do curso não pode ser vazio.");
+            Validacoes.ValidarSeVazio(alunoId, "O ID do aluno não pode ser vazio.");
+            Validacoes.ValidarData(data, "A data da matrícula é inválida.");
+        }
+
+        public override string ToString()
+        {
+            return $"mtricula com aluno{AlunoId}, curso {CursoId}, realizada na data {DataMatricula}, com status{Status}";
+        }
 
 
 

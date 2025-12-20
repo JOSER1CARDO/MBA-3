@@ -34,6 +34,7 @@
     <ProjectReference Include="..\Tech.Conteudo.Data\Tech.Conteudo.Data.csproj" />
     <ProjectReference Include="..\Tech.Core\Tech.Core.csproj" />
     <ProjectReference Include="..\Tech.EventSourcing\Tech.EventSourcing.csproj" />
+    <ProjectReference Include="..\Tech.Faturamento.Application\Tech.Faturamento.Application.csproj" />
     <ProjectReference Include="..\Tech.Faturamento.Data\Tech.Faturamento.Data.csproj" />
   </ItemGroup>
 

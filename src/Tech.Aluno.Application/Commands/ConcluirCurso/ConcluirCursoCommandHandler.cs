@@ -43,8 +43,8 @@ namespace Tech.Aluno.Application.Commands.ConcluirCurso
             _raizAgregacao = request.RaizAgregacao;
             if (!ValidarRequisicao(request)) { return false; }
             if (!await ObterEvolucaoAsync(request.MatriculaId)) { return false; }
+            if (!ObterMatricula(request.MatriculaId, out Matricula matricula)) { return false; }
 
-            Matricula matricula = await _matriculaRepository.ObterPorIdAsync(request.MatriculaId);
             matricula.statuConcluido();
             matricula.CriarDataConcluido();
 
@@ -58,7 +58,17 @@ namespace Tech.Aluno.Application.Commands.ConcluirCurso
         }
 
 
+        private bool ObterMatricula(Guid matriculaId, out Matricula matricula)
+        {
+            matricula = _matriculaRepository.ObterPorIdAsync(matriculaId).Result;
+            if (matricula == null)
+            {
+                _mediatorHandler.PublicarNotificacao(new DomainNotification(_raizAgregacao, nameof(Matricula), "Matricula não encontrado.")).GetAwaiter().GetResult();
+                return false;
+            }
 
+            return true;
+        }
         private bool ValidarRequisicao(ConcluirCursoCommand request)
         {
             request.DefinirValidacao(new ConcluirCursoCommandValidator().Validate(request));

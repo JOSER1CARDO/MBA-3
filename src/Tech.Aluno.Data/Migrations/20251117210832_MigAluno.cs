@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Tech.Aluno.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class MigAluno2 : Migration
+    public partial class MigAluno : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

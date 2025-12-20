@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using Tech.Aluno.Application.Interfaces;
 using Tech.Aluno.Application.ViewModel;
-using Tech.Aluno.Data.Repositories;
 using Tech.Aluno.Domain.Entities;
 using Tech.Aluno.Domain.Interface;
 using Tech.Core.DomainObjects;

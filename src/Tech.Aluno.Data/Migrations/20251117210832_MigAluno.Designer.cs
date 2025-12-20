@@ -11,8 +11,8 @@ using Tech.Aluno.Data.Context;
 namespace Tech.Aluno.Data.Migrations
 {
     [DbContext(typeof(AlunoDbContext))]
-    [Migration("20251115153937_MigAluno10")]
-    partial class MigAluno10
+    [Migration("20251117210832_MigAluno")]
+    partial class MigAluno
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
